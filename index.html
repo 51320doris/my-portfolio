@@ -396,25 +396,34 @@
 
     /* RESPONSIVE */
 
+
     @media(max-width:900px){
 
-      .hero-grid,
-      .toeic-box{
-        grid-template-columns:1fr;
+      /* 手機版 Hero 佈局 */
+      .hero-grid {
+        grid-template-columns: 1fr;
       }
 
-      .hero h1{
-        font-size:2.8rem;
+      /* ✅ 修正手機版多益區塊佈局 */
+      .toeic-box {
+        grid-template-columns: 1fr !important; /* 強制切換為單欄直向 */
+        gap: 30px; /* 增加直向堆疊時的間距 */
       }
 
-      .nav-links{
-        display:none;
+      /* ✅ 讓手機版上的圖片能佔滿寬度 */
+      .toeic-box > div {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
       }
 
-      .hero{
-        padding-top:120px;
+      /* ✅ 移除手機版上圖片的最大高度限制，讓它根據螢幕寬度自動放大 */
+      .toeic-box img {
+        max-height: none !important; /* 移除 max-height: 280px */
+        width: 100% !important; /* 寬度佔滿父元素 */
+        max-width: 360px; /* 設個最大寬度，避免在平板上太大 */
+        height: auto !important; /* 高度自動 */
       }
-    }
 
   </style>
 </head>
