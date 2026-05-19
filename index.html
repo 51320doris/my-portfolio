@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doris Chang - Portfolio | Microsoft Style</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#f7f9fc;
+      --text:#111827;
+      --sub:#6b7280;
+      --line:#e5e7eb;
+      --primary:#2563eb;
+      --primary-light:#dbeafe;
+      --shadow:0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --card:#111827;
+      --text:#f3f4f6;
+      --sub:#9ca3af;
+      --line:#1f2937;
+      --primary:#60a5fa;
+      --primary-light:#1e3a8a;
+      --shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+      line-height:1.7;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:min(1120px,90%);
+      margin:auto;
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .section-sub{
+      color:var(--sub);
+      max-width:700px;
+      margin-bottom:50px;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,0.7);
+      border-bottom:1px solid var(--line);
+      z-index:999;
+    }
+
+    body.dark nav{
+      background:rgba(15,23,42,0.8);
+    }
+
+    .nav-container{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      height:72px;
+    }
+
+    .logo{
+      font-size:1.1rem;
+      font-weight:700;
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:var(--sub);
+      font-size:0.95rem;
+      transition:0.2s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .toggle-btn{
+      border:none;
+      background:var(--card);
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      cursor:pointer;
+      color:var(--text);
+      transition:0.2s;
+    }
+
+    /* HERO */
+
+    .hero{
+      padding-top:160px;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero h2{
+      color:var(--primary);
+      font-size:1.3rem;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    .hero p{
+      color:var(--sub);
+      max-width:650px;
+      margin-bottom:35px;
+      font-size:1.05rem;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 24px;
+      border-radius:14px;
+      font-weight:600;
+      transition:0.25s;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-outline{
+      border:1px solid var(--line);
+      background:var(--bg);
+    }
+
+    .btn-outline:hover{
+      background:var(--card);
+    }
+
+    .hero-image{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+
+    .placeholder{
+      width:100%;
+      height:420px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#dbeafe,#eff6ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#2563eb;
+      font-size:1.1rem;
+      font-weight:600;
+    }
+
+    /* CARDS */
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:24px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      transition:0.3s;
+      box-shadow:var(--shadow);
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card-icon{
+      width:54px;
+      height:54px;
+      border-radius:16px;
+      background:var(--primary-light);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:20px;
+      color:var(--primary);
+      font-size:1.2rem;
+    }
+
+    .card h3{
+      margin-bottom:14px;
+      font-size:1.15rem;
+    }
+
+    .card ul{
+      padding-left:18px;
+      color:var(--sub);
+    }
+
+    /* PROJECT DIAGRAM */
+
+    .diagram-box{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:40px;
+      overflow:auto;
+      box-shadow:var(--shadow);
+    }
+
+    .diagram{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .diagram-node{
+      padding:20px 24px;
+      background:var(--bg);
+      border:1px solid var(--line);
+      border-radius:18px;
+      min-width:180px;
+      text-align:center;
+      font-weight:600;
+    }
+
+    .arrow{
+      color:var(--primary);
+      font-size:1.8rem;
+    }
+
+    /* SKILLS */
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+    }
+
+    .skill-box{
+      background:var(--card);
+      border-radius:22px;
+      border:1px solid var(--line);
+      padding:26px;
+    }
+
+    .skill-box h3{
+      margin-bottom:18px;
+    }
+
+    .skill-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .tag{
+      padding:10px 14px;
+      border-radius:999px;
+      background:var(--primary-light);
+      color:var(--primary);
+      font-size:0.9rem;
+      font-weight:600;
+    }
+
+    /* TOEIC */
+
+    .toeic-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:40px;
+      box-shadow:var(--shadow);
+    }
+
+    .score{
+      font-size:4rem;
+      font-weight:700;
+      color:var(--primary);
+    }
+
+    .toeic-img{
+  width: 100%;        /* 確保寬度填滿 */
+  height: 300px;
+  border-radius: 24px;
+  border: 1px solid var(--line); /* 加個淡淡的邊框，如果證書是白底會更好看 */
+  display: block;
+}
+
+    /* CONTACT */
+
+    .contact-box{
+      text-align:center;
+      padding:60px;
+      border-radius:28px;
+      background:linear-gradient(135deg,#eff6ff,#f8fbff);
+      border:1px solid #dbeafe;
+    }
+
+    .contact-links{
+      margin-top:28px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    footer{
+      padding:40px 0;
+      text-align:center;
+      color:var(--sub);
+      border-top:1px solid var(--line);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-grid,
+      .toeic-box{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:2.8rem;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero{
+        padding-top:120px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="container nav-container">
+
+      <div class="logo"> Portfolio</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+
+        <button class="toggle-btn" id="themeToggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+
+        <h1>Doris Chang</h1>
+
+        <h2>AI Operations & Workflow Automation</h2>
+
+        <p>
+          Building scalable AI-driven workflows, operational systems,
+          and automation solutions that improve business efficiency
+          through data-informed decision-making.
+        </p>
+
+        <div class="hero-btns">
+
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-diagram-project"></i>
+            View Projects
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-solid fa-envelope"></i>
+            Contact Me
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+  <!-- 替換為你的大頭貼，並加上樣式讓圖片完美適應外框 -->
+  <img src="profile.jpg" alt="張語彤" style="width: 100%; height: 420px; object-fit: cover; border-radius: 20px;">
+
+</div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+
+      <p class="section-sub">
+        Business student with experience in AI workflow automation,
+        e-commerce operations, and operational optimization.
+        Passionate about building scalable AI-driven systems and
+        improving business efficiency through automation and
+        data-informed decision-making.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">Featured Projects</h2>
+
+      <p class="section-sub">
+        AI automation, operations optimization, workflow orchestration,
+        and scalable business systems.
+      </p>
+
+      <div class="card-grid">
+
+        <div class="card" onclick="openModal('healthcare-diagram.jpeg')" style="cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3>AI Healthcare Agent System</h3>
+            <ul>
+              <li>AI agent innovation competition finalist</li>
+              <li>Built with n8n</li>
+              <li>AI-powered healthcare workflow automation</li>
+              <li>Multi-step AI agent orchestration</li>
+              <li>Operational coordination and routing</li>
+            </ul>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px; gap: 12px;">
+            <div style="background: var(--primary-light); color: var(--primary); font-size: 0.85rem; font-weight: 600; padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; flex: 1;">
+              <i class="fa-solid fa-pointer"></i> Click to view
+            </div>
+            <img src="healthcare-diagram.jpeg" alt="Thumbnail" style="width: 60px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff;">
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('xuri-screenshot.jpeg')" style="cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Xuri Dessert Workflow Automation</h3>
+            <ul>
+              <li>Automated 300+ orders</li>
+              <li>Google Forms + Spreadsheet workflow</li>
+              <li>100% fulfillment accuracy</li>
+              <li>Flash-sale operations management</li>
+            </ul>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px; gap: 12px;">
+            <div style="background: var(--primary-light); color: var(--primary); font-size: 0.85rem; font-weight: 600; padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; flex: 1;">
+              <i class="fa-solid fa-pointer"></i> Click to view
+            </div>
+            <img src="xuri-screenshot.jpeg" alt="Thumbnail" style="width: 60px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff;">
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('seo-result.jpeg')" style="cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>AI-driven SEO Workflow</h3>
+            <ul>
+              <li>Increased search exposure by 120%</li>
+              <li>AI-assisted content workflows</li>
+              <li>Secured USD $9.5K B2B order</li>
+            </ul>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px; gap: 12px;">
+            <div style="background: var(--primary-light); color: var(--primary); font-size: 0.85rem; font-weight: 600; padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; flex: 1;">
+              <i class="fa-solid fa-pointer"></i> Click to view
+            </div>
+            <img src="seo-result.jpeg" alt="Thumbnail" style="width: 60px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff;">
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('shopee-store.jpeg')" style="cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-store"></i></div>
+            <h3>Shopee Entrepreneurship</h3>
+            <ul>
+              <li>5.0-star store operations</li>
+              <li>300+ custom orders fulfilled</li>
+              <li>End-to-end operations management</li>
+            </ul>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px; gap: 12px;">
+            <div style="background: var(--primary-light); color: var(--primary); font-size: 0.85rem; font-weight: 600; padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; flex: 1;">
+              <i class="fa-solid fa-pointer"></i> Click to view
+            </div>
+            <img src="shopee-store.jpeg" alt="Thumbnail" style="width: 60px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff;">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- RESUME -->
+
+  <section id="resume">
+    <div class="container">
+
+      <h2 class="section-title">Resume</h2>
+
+      <p class="section-sub">
+        Download my latest resume for AI Operations, Business Program,
+        and workflow automation related roles.
+      </p>
+
+      <a href="resume.pdf" class="btn btn-primary" download>
+        <i class="fa-solid fa-download"></i>
+        Download Resume
+      </a>
+
+    </div>
+  </section>
+
+  <!-- TOEIC -->
+
+  <section>
+    <div class="container">
+
+      <h2 class="section-title">English Proficiency</h2>
+
+      <div class="toeic-box" style="display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px; align-items: center;">
+
+        <div>
+          <h3 style="font-size:1.8rem; margin-bottom:16px;">
+            TOEIC Gold Certificate
+          </h3>
+          <div class="score">870</div>
+          <p style="color:var(--sub); margin-top:12px;">
+            Professional English communication capability for
+            international collaboration and business operations.
+          </p>
+        </div>
+
+        <div style="width: 100%; display: flex; justify-content: center; align-items: center;">
+          <img src="certificate.jpeg" alt="TOEIC Gold Certificate" style="width: 100%; max-height: 280px; object-fit: contain; border-radius: 16px; border: 1px solid var(--line); background: #ffffff; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+        </div>
+
+        <div style="width: 100%; display: flex; justify-content: center; align-items: center;">
+          <img src="toeic.jpg" alt="TOEIC Official Score Report" style="width: 100%; max-height: 280px; object-fit: contain; border-radius: 16px; border: 1px solid var(--line); background: #ffffff; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+        </div>
+
+      </div>
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-box">
+
+          <h3>AI & Automation</h3>
+
+          <div class="skill-tags">
+            <div class="tag">ChatGPT</div>
+            <div class="tag">Gemini</div>
+            <div class="tag">NotebookLM</div>
+            <div class="tag">Microsoft Copilot</div>
+            <div class="tag">n8n</div>
+            <div class="tag">Workflow Automation</div>
+          </div>
+
+        </div>
+
+        <div class="skill-box">
+
+          <h3>Data & Operations</h3>
+
+          <div class="skill-tags">
+            <div class="tag">Google Analytics</div>
+            <div class="tag">SEO Operations</div>
+            <div class="tag">Business Operations</div>
+            <div class="tag">E-commerce</div>
+          </div>
+
+        </div>
+
+        <div class="skill-box">
+
+          <h3>Tools</h3>
+
+          <div class="skill-tags">
+            <div class="tag">Google Sheets</div>
+            <div class="tag">Notion</div>
+            <div class="tag">Excel</div>
+            <div class="tag">Canva</div>
+          </div>
+
+        </div>
+
+        <div class="skill-box">
+
+          <h3>Languages</h3>
+
+          <div class="skill-tags">
+            <div class="tag">Mandarin Chinese</div>
+            <div class="tag">English</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="contact-box">
+
+        <h2 class="section-title">Contact</h2>
+
+        <p style="color:#64748b;">
+          Open to Microsoft OAI Intern, AI Operations,
+          Business Program, and workflow automation opportunities.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:51320doris@gmail.com" class="btn btn-primary">
+            <i class="fa-solid fa-envelope"></i>
+            Email
+          </a>
+
+          <a href="https://www.linkedin.com/in/語彤-張" class="btn btn-outline">
+            <i class="fa-brands fa-linkedin"></i>
+            LinkedIn
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026  Doris Chang
+  </footer>
+
+  <!-- JS -->
+<div id="imageModal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+    <span id="closeModal" style="position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer;">&times;</span>
+    <img id="modalImg" style="max-width: 85%; max-height: 85%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+  </div>
+
+  <script>
+    // 1. 原本的深淺色切換
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const icon = toggleBtn.querySelector("i");
+      if(document.body.classList.contains("dark")){
+        icon.classList.remove("fa-moon");
+        icon.classList.add("fa-sun");
+      }else{
+        icon.classList.remove("fa-sun");
+        icon.classList.add("fa-moon");
+      }
+    });
+
+    // 2. 新增的燈箱彈出視窗控制（一定要有這段 openModal 函數，卡片點擊才找得到事情做喔！）
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.getElementById("closeModal");
+
+    function openModal(imgSrc) {
+      modal.style.display = "flex";
+      modalImg.src = imgSrc;
+    }
+
+    closeBtn.onclick = function() { modal.style.display = "none"; }
+    modal.onclick = function(e) {
+      if (e.target === modal || e.target === closeBtn) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
